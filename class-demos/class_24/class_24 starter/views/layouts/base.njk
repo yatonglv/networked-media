@@ -1,0 +1,30 @@
+<html>
+
+<head>
+  {# the block is the place holder to inject some html depending on the page #}
+  <title>{% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+{% endblock extrastylesheet%}{% endblock %}
+
+<body>
+  <section></section>
+  <main>
+    <nav>
+      Page Visits: {{ serverData }}
+      <div class="links">
+        <a href="/">home</a>
+        <a href="/about">about</a>
+        <div>
+          <a href="/login">login</a> /
+          <a href="/signup">signup</a>
+        </div>
+      </div>
+    </nav>
+    {% block content %}sign up {% endblock %}
+
+  </main>
+  <section></section>
+</body>
+
+</html>
