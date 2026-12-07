@@ -37,7 +37,7 @@ a:hover {
     color: var(--red);
 }
 
-/* ---------- nav + page width ---------- */
+/* nav */
 .site-nav {
     max-width: 86rem;
     margin: 0 auto;
@@ -74,7 +74,7 @@ main {
     padding: 0 3rem 3.5rem;
 }
 
-/* ---------- cover ---------- */
+/* cover*/
 .cover-page main {
     min-height: 100vh;
     display: flex;
@@ -103,7 +103,7 @@ main {
     color: #6B5D4E;
 }
 
-/* ---------- home ---------- */
+/* home */
 .home-page {
     background:
         url('/public/images/backgrounds/bg-orchid.png') right -4rem bottom / auto 44rem no-repeat,
@@ -153,7 +153,7 @@ main {
     margin-right: 0.75rem;
 }
 
-/* wax seal buttons */
+/* buttons */
 .seal {
     display: flex;
     flex-direction: column;
@@ -213,7 +213,7 @@ main {
     filter: drop-shadow(0 1.25rem 1.875rem rgba(60, 40, 20, 0.2));
 }
 
-/* ---------- write ---------- */
+/* wrtite */
 .write-page {
     background: var(--cream) url('/public/images/backgrounds/bg-shadow-flowers.jpg') center / cover;
     background-blend-mode: multiply;
@@ -305,7 +305,7 @@ main {
     border-color: var(--red);
 }
 
-/* ---------- postcard (write, letter, thread) ---------- */
+/* postcard */
 .write-card-area {
     flex: 1;
     display: flex;
@@ -380,7 +380,7 @@ main {
     bottom: 9%;
 }
 
-/* ---------- letter ---------- */
+/* letter */
 .letter {
     max-width: 56.25rem;
     margin: 2.5rem auto;
@@ -394,7 +394,7 @@ main {
     text-transform: uppercase;
 }
 
-/* ---------- the wall ---------- */
+/* the wall */
 .wall-page {
     background: var(--red);
 }
@@ -444,7 +444,7 @@ main {
     width: 100%;
 }
 
-/* ---------- thread ---------- */
+/* thread */
 .thread-header {
     text-align: center;
 }
@@ -493,7 +493,7 @@ main {
     transform: rotate(-2deg);
 }
 
-/* ---------- about ---------- */
+/* about */
 .about-title {
     margin: 0.5rem 0 1.25rem;
     text-align: center;
@@ -538,4 +538,17 @@ main {
     width: 100%;
     height: 100%;
     pointer-events: none;
+}
+
+.signature {
+    max-width: 86rem;
+    margin: 0 auto;
+    padding: 0 3rem 2rem;
+    text-align: right;
+    font: 1.5rem 'Griffy', cursive;
+    color: var(--red);
+}
+
+.wall-page .signature {
+    color: var(--cream);
 }
