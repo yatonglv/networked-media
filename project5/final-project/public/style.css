@@ -1,4 +1,8 @@
 
+html {
+    font-size: calc(100vw / 90);
+}
+
 @font-face {
     font-family: 'JMH Typewriter';
     src: url('/public/fonts/jmh-typewriter.woff2') format('woff2');
@@ -7,7 +11,7 @@
 :root {
     --red: #bb2119;
     --ink: #2A2420;
-    --cream:#ECE9E4;;
+    --cream: #ECE9E4;
     --paper: #FBF6EC;
     --line: #D9CBB3;
 }
@@ -33,21 +37,22 @@ a:hover {
     color: var(--red);
 }
 
+/* ---------- nav + page width ---------- */
 .site-nav {
-    max-width: 1312px;
+    max-width: 86rem;
     margin: 0 auto;
-    padding: 32px 64px;
+    padding: 2rem 3rem;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     align-items: center;
-    font-size: 16px;
+    font-size: 1rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
 .nav-left {
     display: flex;
-    gap: 40px;
+    gap: 2.5rem;
 }
 
 .nav-right {
@@ -58,75 +63,73 @@ a:hover {
 .site-title {
     justify-self: center;
     font-family: 'Griffy', cursive;
-    font-size: 54px;
+    font-size: 3.375rem;
     text-transform: none;
     color: var(--red);
 }
 
 main {
-    max-width: 1312px;
+    max-width: 86rem;
     margin: 0 auto;
-    padding: 0 64px 56px;
+    padding: 0 3rem 3.5rem;
 }
 
-/* For the cover page */
+/* ---------- cover ---------- */
 .cover-page main {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 32px;
-    padding: 48px 24px;
+    gap: 2rem;
+    padding: 3rem 1.5rem;
 }
 
 .cover-letter img {
     display: block;
-    width: 560px;
-    max-width: 80vw;
+    width: 35rem;
     height: auto;
     transition: transform 0.4s ease;
 }
 
 .cover-letter:hover img {
-    transform: translateY(-10px) rotate(-1deg);
+    transform: translateY(-0.625rem) rotate(-1deg);
 }
 
 .cover-hint {
-    font-size: 18px;
+    font-size: 1.125rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: #6B5D4E;
 }
 
-/* home page */
+/* ---------- home ---------- */
 .home-page {
-    background-color: #FAEFDC;
-    background-image: url('/public/images/backgrounds/bg-orchid.jpg');
-    background-repeat: no-repeat;
-    background-position: right -80px bottom;
-    background-size: auto 85%;
+    background:
+        url('/public/images/backgrounds/bg-orchid.png') right -4rem bottom / auto 44rem no-repeat,
+        linear-gradient(rgba(250, 239, 220, 0.7), rgba(250, 239, 220, 0.7)),
+        url('/public/images/backgrounds/bg-shadow-flowers.jpg') center / cover;
 }
 
 .home {
     display: grid;
-    grid-template-columns: 280px 1fr 280px;
-    gap: 36px;
+    grid-template-columns: 15rem 1fr 15rem;
+    gap: 2rem;
     align-items: center;
-    padding-top: 40px;
+    padding-top: 1rem;
 }
 
 .home-side {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    gap: 1.875rem;
 }
 
 .home-intro {
     margin: 0;
     font-family: 'Goudy Bookletter 1911', serif;
-    font-size: 21px;
+    font-size: 1.3125rem;
     line-height: 1.5;
     color: #4A4038;
     text-align: center;
@@ -134,19 +137,20 @@ main {
 
 .home-steps {
     margin: 0;
-    padding: 0;
+    padding: 1rem 1.25rem;
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 0.875rem;
+    background: rgba(250, 239, 220, 0.85);
     font-family: 'JMH Typewriter', monospace;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.5;
 }
 
 .home-steps span {
     color: var(--red);
-    margin-right: 12px;
+    margin-right: 0.75rem;
 }
 
 /* wax seal buttons */
@@ -154,14 +158,14 @@ main {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
-    width: 200px;
+    gap: 0.375rem;
+    width: 12.5rem;
     text-align: center;
 }
 
 .seal img {
-    width: 118px;
-    filter: drop-shadow(0 10px 14px rgba(90, 20, 20, 0.25));
+    width: 7.375rem;
+    filter: drop-shadow(0 0.625rem 0.875rem rgba(90, 20, 20, 0.25));
     transition: transform 0.3s ease;
 }
 
@@ -178,7 +182,7 @@ main {
 }
 
 .seal-label {
-    font-size: 18px;
+    font-size: 1.125rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #8E1F1A;
@@ -187,28 +191,29 @@ main {
 /* overlapping postcards */
 .home-cards {
     position: relative;
-    height: 560px;
+    height: 37rem;
 }
 
 .home-cards img {
     position: absolute;
-    width: 72%;
+    width: 80%;
 }
 
 .card-back {
     left: 0;
     top: 0;
     transform: rotate(-4deg);
-    filter: drop-shadow(0 22px 32px rgba(60, 40, 20, 0.22));
+    filter: drop-shadow(0 1.375rem 2rem rgba(60, 40, 20, 0.22));
 }
 
 .card-front {
     right: 0;
     top: 32%;
     transform: rotate(3deg);
-    filter: drop-shadow(0 20px 30px rgba(60, 40, 20, 0.2));
+    filter: drop-shadow(0 1.25rem 1.875rem rgba(60, 40, 20, 0.2));
 }
-/* write page */
+
+/* ---------- write ---------- */
 .write-page {
     background: var(--cream) url('/public/images/backgrounds/bg-shadow-flowers.jpg') center / cover;
     background-blend-mode: multiply;
@@ -216,33 +221,32 @@ main {
 
 .write-header {
     text-align: center;
-    margin-bottom: 32px;
+    margin-bottom: 2rem;
 }
 
 .write-header h1 {
     margin: 0;
-    font: 60px 'Goudy Bookletter 1911', serif;
+    font: 3.75rem 'Goudy Bookletter 1911', serif;
 }
 
 .write-header p {
-    margin: 8px 0 0;
-    font: 21px 'Goudy Bookletter 1911', serif;
+    margin: 0.5rem 0 0;
+    font: 1.3125rem 'Goudy Bookletter 1911', serif;
 }
 
 .write {
     display: flex;
-    gap: 56px;
+    gap: 3.5rem;
     align-items: flex-start;
 }
 
-/* left panel */
 .write-panel {
-    width: 380px;
+    width: 23.75rem;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 0.875rem;
     background: var(--paper);
-    padding: 28px;
+    padding: 1.75rem;
 }
 
 .write-label {
@@ -254,7 +258,7 @@ main {
 .stamp-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 0.625rem;
 }
 
 .stamp-choice {
@@ -268,9 +272,9 @@ main {
 }
 
 .stamp-choice img {
-    width: 76px;
+    width: 4.75rem;
     display: block;
-    margin: 6px auto;
+    margin: 0.375rem auto;
 }
 
 .stamp-choice:has(input:checked) {
@@ -281,7 +285,7 @@ main {
 .openings {
     display: none;
     flex-direction: column;
-    gap: 10px;
+    gap: 0.625rem;
 }
 
 .openings.show {
@@ -292,8 +296,8 @@ main {
     text-align: left;
     background: none;
     border: 1px solid var(--line);
-    padding: 10px 14px;
-    font: 14px 'JMH Typewriter', monospace;
+    padding: 0.625rem 0.875rem;
+    font: 0.875rem 'JMH Typewriter', monospace;
     cursor: pointer;
 }
 
@@ -301,21 +305,20 @@ main {
     border-color: var(--red);
 }
 
-/* postcard background */
+/* ---------- postcard (write, letter, thread) ---------- */
 .write-card-area {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 1rem;
 }
 
 .postcard {
     position: relative;
     aspect-ratio: 1098 / 680;
     background: url('/public/images/postcards/postcard-front.png') center / contain no-repeat;
-    filter: drop-shadow(0 24px 40px rgba(60, 40, 20, 0.2));
+    filter: drop-shadow(0 1.5rem 2.5rem rgba(60, 40, 20, 0.2));
 }
-
 
 .postcard .page {
     display: none;
@@ -323,32 +326,6 @@ main {
 
 .postcard .page.show {
     display: block;
-}
-
-.postcard-stamp {
-    position: absolute;
-    left: 81%;
-    top: 6.3%;
-    width: 16%;
-}
-
-.postcard-to {
-    position: absolute;
-    left: 77.5%;
-    top: 51%;
-    width: 18.5%;
-    border: none;
-    outline: none;
-    margin:0;
-    background: none;
-    font: 15px 'JMH Typewriter', monospace;
-    color: var(--ink);
-}
-
-.page-button {
-    position: absolute;
-    right: 5%;
-    bottom: 9%;
 }
 
 .postcard textarea,
@@ -364,50 +341,100 @@ main {
     outline: none;
     resize: none;
     background: none;
-    font: 17px/32px 'JMH Typewriter', monospace;
+    font: 1.0625rem/2rem 'JMH Typewriter', monospace;
     color: var(--ink);
     white-space: pre-wrap;
 }
 
-.letter {
-    max-width: 900px;
-    margin: 40px auto;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+.postcard-stamp {
+    position: absolute;
+    left: 81%;
+    top: 6.3%;
+    width: 16%;
 }
 
-/* the wall */
+.postcard-to {
+    position: absolute;
+    left: 77.5%;
+    top: 51%;
+    width: 18.5%;
+    margin: 0;
+    border: none;
+    outline: none;
+    background: none;
+    font: 0.9375rem 'JMH Typewriter', monospace;
+    color: var(--ink);
+}
+
+.postcard-date {
+    position: absolute;
+    left: 77.5%;
+    top: 60.5%;
+    margin: 0;
+    font: 0.9375rem 'JMH Typewriter', monospace;
+}
+
+.page-button {
+    position: absolute;
+    right: 5%;
+    bottom: 9%;
+}
+
+/* ---------- letter ---------- */
+.letter {
+    max-width: 56.25rem;
+    margin: 2.5rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.letter-back {
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+/* ---------- the wall ---------- */
 .wall-page {
-    background: linear-gradient(rgba(236, 233, 228, 0.64), rgba(236, 233, 228, 0.64)),
-        url('/public/images/backgrounds/bg-lilies.jpg') center / cover;
+    background: var(--red);
+}
+
+.wall-page .site-nav a,
+.wall-page .wall-title {
+    color: var(--cream);
+}
+
+.wall-page .site-nav a:hover {
+    color: white;
 }
 
 .wall-title {
-    margin: 8px 0 70px;
+    margin: 0.5rem 0 2.5rem;
     text-align: center;
-    font: 64px 'Goudy Bookletter 1911', serif;
+    font: 4rem 'Goudy Bookletter 1911', serif;
 }
 
 .wall {
-    max-width: 1100px;
+    width: 70rem;
+    aspect-ratio: 718 / 474;
     margin: 0 auto;
+    background: url('/public/images/backgrounds/bg-wall.png') center / 100% 100% no-repeat;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 110px 80px;
-    justify-items: center;
+    grid-template-columns: repeat(3, 8rem);
+    place-content: center;
+    gap: 8rem 10rem;
 }
 
 .wall-stamp {
     position: relative;
-    width: 200px;
+    width: 8rem;
 }
 
 .wall-deco {
     position: absolute;
-    left: -134px;
-    top: -82px;
-    width: 438px;
+    left: -5.36rem;
+    top: -3.28rem;
+    width: 17.52rem;
     pointer-events: none;
 }
 
@@ -417,26 +444,26 @@ main {
     width: 100%;
 }
 
-/* thread page */
+/* ---------- thread ---------- */
 .thread-header {
     text-align: center;
 }
 
 .thread-header img {
-    width: 140px;
+    width: 8.75rem;
 }
 
 .thread {
     overflow-x: auto;
-    padding: 40px 0 60px;
+    padding: 2.5rem 0 3.75rem;
 }
 
 .thread-track {
     position: relative;
     display: flex;
-    gap: 60px;
+    gap: 3.75rem;
     width: max-content;
-    padding: 0 40px;
+    padding: 0 2.5rem;
 }
 
 .thread-line {
@@ -449,7 +476,13 @@ main {
 }
 
 .thread .postcard {
-    width: 440px;
+    width: 27.5rem;
+}
+
+.thread .postcard-text,
+.thread .postcard-to,
+.thread .postcard-date {
+    font: 0.6875rem/1.25rem 'JMH Typewriter', monospace;
 }
 
 .thread .postcard:nth-child(even) {
@@ -459,33 +492,17 @@ main {
 .thread .postcard:nth-child(odd) {
     transform: rotate(-2deg);
 }
-.postcard-date {
-    position: absolute;
-    left: 77.5%;
-    top: 60.5%;
-    margin: 0;
-    font: 15px 'JMH Typewriter', monospace;
-}
-.thread .postcard-text,
-.thread .postcard-to,
-.thread .postcard-date {
-    font: 11px/20px 'JMH Typewriter', monospace;
-}
 
-.letter-back {
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-}
-/* about page*/
+/* ---------- about ---------- */
 .about-title {
-    margin: 8px 0 20px;
+    margin: 0.5rem 0 1.25rem;
     text-align: center;
-    font: 64px 'Goudy Bookletter 1911', serif;
+    font: 4rem 'Goudy Bookletter 1911', serif;
 }
 
 .about {
     position: relative;
-    width: 1100px;
+    width: 68.75rem;
     max-width: 100%;
     aspect-ratio: 1100 / 913;
     margin: 0 auto;
@@ -497,20 +514,20 @@ main {
     top: 13%;
     width: 76.5%;
     height: 76%;
-    padding: 41px 46px;
+    padding: 2.5625rem 2.875rem;
     background: var(--paper);
 }
 
 .about-text p {
-    margin: 0 0 14px;
-    font: 18px/1.55 'Goudy Bookletter 1911', serif;
+    margin: 0 0 0.875rem;
+    font: 1.125rem/1.55 'Goudy Bookletter 1911', serif;
     color: #3A302A;
 }
 
 .about-text .about-end {
-    margin-top: 22px;
+    margin-top: 1.375rem;
     text-align: center;
-    font-size: 26px;
+    font-size: 1.625rem;
     color: var(--red);
 }
 
