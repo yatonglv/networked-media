@@ -1,0 +1,33 @@
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Red Thread{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&family=Griffy&family=Patrick+Hand+SC&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+
+<body class="{% block bodyclass %}{% endblock %}">
+  {% block nav %}
+  <nav class="site-nav">
+    <div class="nav-left">
+      <a href="/wall">The wall</a>
+      <a href="/write">Write</a>
+    </div>
+    <a href="/home" class="site-title">Red Thread</a>
+    <div class="nav-right">
+      <a href="/about">About</a>
+    </div>
+  </nav>
+  {% endblock %}
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+  <section></section>
+</body>
+
+</html>

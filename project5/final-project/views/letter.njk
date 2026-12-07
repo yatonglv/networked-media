@@ -1,0 +1,23 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Letter · Red Thread{% endblock %}
+
+{% block bodyclass %}letter-page{% endblock %}
+
+{% block content %}
+<div class="letter">
+    <a href="/wall/{{ card.stamp }}" class="letter-back">← Back to the thread</a>
+
+    <div class="postcard">
+        <p class="postcard-text page show">{{ card.text }}</p>
+        {% if card.text2 %}<p class="postcard-text page">{{ card.text2 }}</p>{% endif %}
+        <img class="postcard-stamp" src="/public/images/stamps/{{ card.stamp }}.png" alt="{{ card.stamp }}">
+        {% if card.to %}<p class="postcard-to">To: {{ card.to }}</p>{% endif %}
+        <p class="postcard-date">{{ card.date }}</p>
+        {% if card.text2 %}<button type="button" id="page-button" class="page-button">Next page →</button>{% endif %}
+    </div>
+</div>
+
+{% if card.text2 %}
+<script src="/public/js/pages.js"></script>{% endif %}
+{% endblock %}

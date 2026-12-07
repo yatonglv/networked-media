@@ -1,0 +1,30 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Thread · Red Thread{% endblock %}
+
+{% block bodyclass %}thread-page{% endblock %}
+
+{% block content %}
+<header class="thread-header">
+    <img src="/public/images/stamps/{{ stamp }}.png" alt="{{ stamp }}">
+    <p>{{ cards.length }} letters on this thread · <a href="/wall">← Back to the wall</a></p>
+</header>
+
+{% if cards.length == 0 %}
+<p class="thread-empty">No letters yet. <a href="/write">Be the first.</a></p>
+{% else %}
+<div class="thread">
+    <div class="thread-track">
+        <div class="thread-line"></div>
+        {% for card in cards %}
+        <a href="/letter/{{ card._id }}" class="postcard">
+            <p class="postcard-text">{{ card.text }}</p>
+            <img class="postcard-stamp" src="/public/images/stamps/{{ card.stamp }}.png" alt="">
+            {% if card.to %}<p class="postcard-to">To: {{ card.to }}</p>{% endif %}
+            <p class="postcard-date">{{ card.date }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

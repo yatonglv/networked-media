@@ -1,0 +1,37 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Home · Red Thread{% endblock %}
+
+{% block bodyclass %}home-page{% endblock %}
+
+{% block content %}
+<div class="home">
+
+    <section class="home-side">
+        <p class="home-intro">Write the letter you never sent to someone you loved. It will not be delivered. But it
+            will be tied, by a red thread, to strangers who carry the same feeling.</p>
+        <a href="/write" class="seal seal-left">
+            <img src="/public/images/seals/seal-heart.png" alt="">
+            <span class="seal-label">Write a postcard</span>
+        </a>
+    </section>
+
+    <section class="home-cards">
+        <img src="/public/images/postcards/postcard-front.png" alt="Front of a postcard" class="card-front">
+        <img src="/public/images/postcards/postcard-back.png" alt="Back of a postcard" class="card-back">
+    </section>
+
+    <section class="home-side">
+        <ol class="home-steps">
+            <li><span>01</span>Write the words you never said.</li>
+            <li><span>02</span>Pin your postcard to the wall. It will never be delivered.</li>
+            <li><span>03</span>Follow the red thread to letters that share your feeling.</li>
+        </ol>
+        <a href="/wall" class="seal seal-right">
+            <img src="/public/images/seals/seal-rose.png" alt="">
+            <span class="seal-label">Read the wall</span>
+        </a>
+    </section>
+
+</div>
+{% endblock %}

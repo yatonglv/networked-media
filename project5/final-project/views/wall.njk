@@ -1,0 +1,18 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}The Wall · Red Thread{% endblock %}
+
+{% block bodyclass %}wall-page{% endblock %}
+
+{% block content %}
+<h1 class="wall-title">The wall</h1>
+
+<div class="wall">
+    {% for stamp in stamps %}
+    <a href="/wall/{{ stamp.id }}" class="wall-stamp">
+        <img src="/public/images/stamp-deco/{{ stamp.id }}.png" alt="" class="wall-deco">
+        <img src="/public/images/stamps/{{ stamp.id }}.png" alt="{{ stamp.name }}" class="wall-img">
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

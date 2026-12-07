@@ -1,0 +1,58 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Write · Red Thread{% endblock %}
+
+{% block bodyclass %}write-page{% endblock %}
+
+{% block content %}
+<header class="write-header">
+    <h1>Write what you never said.</h1>
+    <p>No names or addresses, only the words from your heart</p>
+</header>
+
+<form action="/pin" method="POST" class="write">
+
+    <aside class="write-panel">
+        <p class="write-label"> Choose a stamp</p>
+        <div class="stamp-grid">
+            {% for stamp in stamps %}
+            <label class="stamp-choice">
+                <input type="radio" name="stamp" value="{{ stamp.id }}" {% if loop.first %}checked{% endif %}>
+                <img src="/public/images/stamps/{{ stamp.id }}.png" alt="">
+                <span>{{ stamp.name }}</span>
+            </label>
+            {% endfor %}
+        </div>
+
+        <p class="write-label">Begin with (optional)</p>
+        {% for stamp in stamps %}
+        <div class="openings" data-stamp="{{ stamp.id }}">
+            {% for line in stamp.openings %}
+            <button type="button" class="opening" data-line="{{ line }}">{{ line }}</button>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </aside>
+
+    <section class="write-card-area">
+        <div class="postcard">
+            <textarea name="text" class="page show" required placeholder="Start anywhere…"></textarea>
+            <textarea name="text2" class="page" placeholder="Keep going…"></textarea>
+            <img id="chosen-stamp" class="postcard-stamp" src="/public/images/stamps/sorry.png" alt="">
+            <input type="text" name="to" class="postcard-to" maxlength="40" placeholder="To: dad, my first love…">
+            <button type="button" id="page-button" class="page-button">Next page →</button>
+        </div>
+
+        <div>
+            <span>We will cherish this gesture. It will find its thread.</span>
+            <button type="submit">Pin it to the wall</button>
+
+        </div>
+    </section>
+
+</form>
+
+<script src="/public/js/pages.js"></script>
+
+<script src="/public/js/write.js"></script>
+{% endblock %}
