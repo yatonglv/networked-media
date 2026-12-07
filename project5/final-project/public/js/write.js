@@ -23,11 +23,13 @@ radios.forEach((radio) => {
   });
 });
 
-// when an opening line is clicked, put it in the first line 
+
+openingButtons.forEach((button) => {
   button.addEventListener('click', () => {
     textarea.value = button.dataset.line.replace('…', ' ');
     textarea.focus();
   });
+});
 
 showStamp(document.querySelector('input[name="stamp"]:checked').value);
 
